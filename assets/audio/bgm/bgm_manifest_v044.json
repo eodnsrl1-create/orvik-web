@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0.0",
+  "ticket": "T363-AUDIO",
+  "game_version": "v0.44",
+  "created_at": "2026-12-16",
+  "owner_listening_gate": {
+    "status": "PENDING_OWNER_REVIEW",
+    "approved_count": 0,
+    "total_count": 5,
+    "note": "AI는 실제 음원을 청취할 수 없으므로 전곡 OWNER 인간 청취 게이트 승인 후 최종 배포 확정"
+  },
+  "audio_specs": {
+    "format": "ogg_vorbis",
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "target_lufs_range": [
+      -16.0,
+      -14.0
+    ],
+    "max_true_peak_dbtp": -1.0,
+    "max_track_size_mb": 1.2,
+    "max_total_size_mb": 6.0,
+    "total_size_bytes": 5590697,
+    "total_size_mb": 5.332,
+    "all_automated_checks_passed": true
+  },
+  "playback_contract": {
+    "autoplay_unlock": {
+      "strategy": "first_user_gesture",
+      "events": [
+        "pointerdown",
+        "keydown",
+        "touchstart"
+      ],
+      "action": "AudioContext.resume() followed by async fetch & decodeAudioData of active zone BGM",
+      "initial_boot_audio_payload_bytes": 0
+    },
+    "crossfade": {
+      "curve": "equal_power",
+      "default_zone_transition_sec": 2.0,
+      "dungeon_enter_exit_sec": 1.5,
+      "boss_trigger_sec": 1.5,
+      "boss_defeat_return_sec": 2.0,
+      "prevent_cut_on_room_change": true
+    },
+    "auto_ducking": {
+      "trigger_categories": [
+        "warn",
+        "vox"
+      ],
+      "attenuation_db": -6.0,
+      "attack_ms": 50,
+      "release_ms": 350
+    },
+    "master_limiter": {
+      "threshold_dbfs": -3.0,
+      "ratio": 12.0,
+      "attack_ms": 2,
+      "release_ms": 80
+    },
+    "volume_controls": {
+      "sliders": [
+        {
+          "id": "master",
+          "label_ko": "전체 음량",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "id": "bgm",
+          "label_ko": "배경음악 (BGM)",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "id": "sfx",
+          "label_ko": "효과음 (SFX)",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.05,
+          "default": 0.85
+        }
+      ],
+      "mute_toggle": {
+        "id": "muted",
+        "label_ko": "전체 음소거",
+        "default": false
+      },
+      "local_storage": {
+        "key": "orvik_audio_settings_v1",
+        "format": "json",
+        "schema": {
+          "master": "number (0.0..1.0)",
+          "bgm": "number (0.0..1.0)",
+          "sfx": "number (0.0..1.0)",
+          "muted": "boolean"
+        },
+        "fallback_on_corrupt": "reset_to_defaults"
+      }
+    }
+  },
+  "tracks": [
+    {
+      "id": "afx.bgm.soenaru",
+      "filename": "bgm_soenaru_twilight.ogg",
+      "asset_path": "assets/audio/bgm/bgm_soenaru_twilight.ogg",
+      "zone_name": "쇠나루 마을",
+      "room_ids": [
+        "soenaru",
+        "soenaru_village"
+      ],
+      "bpm": 70,
+      "time_signature": "4/4",
+      "scale": "D Pyeongjo",
+      "loop": {
+        "enabled": true,
+        "duration_sec": 82.286,
+        "crossfade_bake_sec": 3.0,
+        "boundary_sample_jump": 0.0079,
+        "click_pop_verified": true
+      },
+      "measurements": {
+        "size_bytes": 1136336,
+        "size_mb": 1.084,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "codec": "vorbis",
+        "vorbis_quality": "3.5",
+        "integrated_lufs": -14.99,
+        "true_peak_dbtp": -3.95,
+        "loudness_range_lu": 5.3,
+        "clip_samples": 0
+      },
+      "crossfade_in_sec": 2.0,
+      "crossfade_out_sec": 2.0,
+      "listening_gate_status": "OWNER 청취 대기",
+      "ai_provenance": {
+        "tool": "Google Lyria",
+        "version": "Lyria 3.5 (Gemini built-in music_gen)",
+        "prompt": "Korean traditional chamber music, instrumental only, no vocals, no western orchestra or synthesizer. 70 BPM, 4/4 time, D Pyeongjo pentatonic scale. Peaceful and lyrical twilight riverside ferry village atmosphere (Soenaru village). Warm 12-string gayageum main melody, gentle airy daegeum bamboo flute phrases, soft restrained janggu drum pulse, subtle low geomungo pluck, acoustic studio recording, seamless loopable background music with open space.",
+        "source_ref": "AUDIO_T325_v040_v044_SFX_BGM_디렉팅팩 · D008(#E49D52) · Lyria raw twilight_at_the_ferry_landing.mp4",
+        "human_edits": "ffmpeg/Python 24마디(13.714s~96.000s, 82.286s) 3.0s Equal-Power 루프 크로스페이드, 2-pass EBU R128 정규화(-14.99 LUFS, -3.95 dBTP), 44.1kHz Stereo Ogg Vorbis(q3.5) 인코딩 및 자동 검수(클리핑 0건)"
+      }
+    },
+    {
+      "id": "afx.bgm.eoksae",
+      "filename": "bgm_eoksae_wind.ogg",
+      "asset_path": "assets/audio/bgm/bgm_eoksae_wind.ogg",
+      "zone_name": "억새벌",
+      "room_ids": [
+        "eoksae",
+        "eoksae_beol"
+      ],
+      "bpm": 88,
+      "time_signature": "4/4",
+      "scale": "D Gyemyeonjo",
+      "loop": {
+        "enabled": true,
+        "duration_sec": 87.273,
+        "crossfade_bake_sec": 3.0,
+        "boundary_sample_jump": 0.01198,
+        "click_pop_verified": true
+      },
+      "measurements": {
+        "size_bytes": 1167142,
+        "size_mb": 1.113,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "codec": "vorbis",
+        "vorbis_quality": "3.0",
+        "integrated_lufs": -15.01,
+        "true_peak_dbtp": -4.08,
+        "loudness_range_lu": 5.7,
+        "clip_samples": 0
+      },
+      "crossfade_in_sec": 2.0,
+      "crossfade_out_sec": 2.0,
+      "listening_gate_status": "OWNER 청취 대기",
+      "ai_provenance": {
+        "tool": "Google Lyria",
+        "version": "Lyria 3.5 (Gemini built-in music_gen)",
+        "prompt": "Korean traditional folk chamber music, instrumental only, no vocals, no western orchestra or synthesizer. 88 BPM, 4/4 time, D Gyemyeonjo pentatonic scale. Lyrical and adventurous atmosphere of cool twilight wind sweeping across vast autumn silver-grass plains (Eoksae-beol). Expressive haegeum two-string fiddle, airy daegeum bamboo flute, warm gayageum plucks, restrained crisp janggu hourglass drum pulse, subtle low geomungo drone, acoustic dry studio recording, seamless loopable game field background music.",
+        "source_ref": "AUDIO_T325_v040_v044_SFX_BGM_디렉팅팩 · D008(#3D4A6B) · Lyria raw twilight_on_the_silver_grass.mp4",
+        "human_edits": "ffmpeg/Python 32마디(10.909s~98.182s, 87.273s) 3.0s Equal-Power 루프 크로스페이드, 2-pass EBU R128 정규화(-15.01 LUFS, -4.08 dBTP), 44.1kHz Stereo Ogg Vorbis(q3.0) 인코딩 및 자동 검수(클리핑 0건)"
+      }
+    },
+    {
+      "id": "afx.bgm.jaetgol",
+      "filename": "bgm_jaetgol_ash.ogg",
+      "asset_path": "assets/audio/bgm/bgm_jaetgol_ash.ogg",
+      "zone_name": "잿골 협곡",
+      "room_ids": [
+        "jaetgol",
+        "jaetgol_canyon"
+      ],
+      "bpm": 96,
+      "time_signature": "6/8",
+      "scale": "A Gyemyeonjo",
+      "loop": {
+        "enabled": true,
+        "duration_sec": 70.0,
+        "crossfade_bake_sec": 3.0,
+        "boundary_sample_jump": 0.01438,
+        "click_pop_verified": true
+      },
+      "measurements": {
+        "size_bytes": 959290,
+        "size_mb": 0.915,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "codec": "vorbis",
+        "vorbis_quality": "3.5",
+        "integrated_lufs": -15.25,
+        "true_peak_dbtp": -1.41,
+        "loudness_range_lu": 3.2,
+        "clip_samples": 0
+      },
+      "crossfade_in_sec": 2.0,
+      "crossfade_out_sec": 2.0,
+      "listening_gate_status": "OWNER 청취 대기",
+      "ai_provenance": {
+        "tool": "Google Lyria",
+        "version": "Lyria 3.5 (Gemini built-in music_gen)",
+        "prompt": "Korean traditional chamber folk music, instrumental only, no vocals, no western orchestra or synthesizer. 96 BPM, 6/8 time, A Gyemyeonjo pentatonic scale. Tense and gritty volcanic ash canyon atmosphere (Jaetgol Ash Canyon). Deep percussive low geomungo suldae plucks, resonant daebuk big drum and dry taut janggu rhythmic drive, sharp piercing haegeum two-string fiddle motifs, sparse muted kkwaenggwari shimmer, smoldering ash wind tension, acoustic dry studio recording, seamless loopable game dungeon frontier background music.",
+        "source_ref": "AUDIO_T325_v040_v044_SFX_BGM_디렉팅팩 · PLAN_T020(#52444B) · Lyria raw calderas_heavy_breath.mp4",
+        "human_edits": "ffmpeg/Python 56마디(10.000s~80.000s, 70.000s) 3.0s Equal-Power 루프 크로스페이드, 2-pass EBU R128 정규화(-15.25 LUFS, -1.41 dBTP, True Peak 여유치 -1.8dB 제한), 44.1kHz Stereo Ogg Vorbis(q3.5) 인코딩 및 자동 검수(클리핑 0건)"
+      }
+    },
+    {
+      "id": "afx.bgm.dg_jangseung",
+      "filename": "bgm_dg1_jangseung_hollow.ogg",
+      "asset_path": "assets/audio/bgm/bgm_dg1_jangseung_hollow.ogg",
+      "zone_name": "기담 굴 ① 장승의 속굴",
+      "room_ids": [
+        "dg1_jangseung_hollow",
+        "dungeon_jangseung"
+      ],
+      "bpm": 68,
+      "time_signature": "4/4",
+      "scale": "E Gyemyeonjo",
+      "loop": {
+        "enabled": true,
+        "duration_sec": 84.706,
+        "crossfade_bake_sec": 3.5,
+        "boundary_sample_jump": 0.03727,
+        "click_pop_verified": true
+      },
+      "measurements": {
+        "size_bytes": 1153819,
+        "size_mb": 1.1,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "codec": "vorbis",
+        "vorbis_quality": "3.5",
+        "integrated_lufs": -15.09,
+        "true_peak_dbtp": -1.82,
+        "loudness_range_lu": 5.2,
+        "clip_samples": 0
+      },
+      "crossfade_in_sec": 1.5,
+      "crossfade_out_sec": 2.0,
+      "listening_gate_status": "OWNER 청취 대기",
+      "ai_provenance": {
+        "tool": "Google Lyria",
+        "version": "Lyria 3.5 (Gemini built-in music_gen)",
+        "prompt": "Korean traditional dark folk chamber music, instrumental only, no vocals, no western orchestra or synthesizer. 68 BPM, 4/4 time, E Gyemyeonjo pentatonic scale with eerie tension. Mysterious and tense dark-blue subterranean cavern atmosphere (Jangseung Hollow dungeon). Low breathy daegeum bamboo flute, restrained muted janggu drum pulse, subtle distant Korean bronze temple bell and delicate small ritual bells, sparse low geomungo drone, spacious acoustic chamber recording with subtle natural cavern depth, seamless loopable dungeon exploration background music.",
+        "source_ref": "AUDIO_T325_v040_v044_SFX_BGM_디렉팅팩 · MAP_T316(#242938) · Lyria raw beneath_the_hollow_pillars.mp4",
+        "human_edits": "ffmpeg/Python 24마디(28.235s~112.941s, 84.706s) 3.5s Equal-Power 루프 크로스페이드, 2-pass EBU R128 정규화(-15.09 LUFS, -1.82 dBTP), 44.1kHz Stereo Ogg Vorbis(q3.5) 인코딩 및 자동 검수(클리핑 0건)"
+      }
+    },
+    {
+      "id": "afx.bgm.boss_talisman",
+      "filename": "bgm_boss_talisman.ogg",
+      "asset_path": "assets/audio/bgm/bgm_boss_talisman.ogg",
+      "zone_name": "보스전 공용 (타락한 목각 장승 · 산군)",
+      "room_ids": [
+        "boss_jangseung",
+        "boss_sangun",
+        "boss_arena"
+      ],
+      "bpm": 132,
+      "time_signature": "4/4",
+      "scale": "D Gyemyeonjo",
+      "loop": {
+        "enabled": true,
+        "duration_sec": 87.273,
+        "crossfade_bake_sec": 3.0,
+        "boundary_sample_jump": 0.01559,
+        "click_pop_verified": true
+      },
+      "measurements": {
+        "size_bytes": 1174110,
+        "size_mb": 1.12,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "codec": "vorbis",
+        "vorbis_quality": "3.0",
+        "integrated_lufs": -15.07,
+        "true_peak_dbtp": -2.79,
+        "loudness_range_lu": 3.3,
+        "clip_samples": 0
+      },
+      "crossfade_in_sec": 1.5,
+      "crossfade_out_sec": 2.0,
+      "listening_gate_status": "OWNER 청취 대기",
+      "ai_provenance": {
+        "tool": "Google Lyria",
+        "version": "Lyria 3.5 (Gemini built-in music_gen)",
+        "prompt": "Fierce Korean traditional chamber boss battle music, instrumental only, no vocals, no western orchestra, no synthesizer, no electric guitar. 132 BPM, 4/4 time, D Gyemyeonjo pentatonic scale. Intense and relentless folk spirit boss battle atmosphere (corrupted wooden Jangseung totem and mountain tiger spirit). Driving rapid Korean traditional percussion with fierce janggu hourglass drum, booming buk and daebuk drums, sharp crisp kkwaenggwari small gong accents, frantic racing haegeum two-string fiddle and urgent soaring daegeum bamboo flute melodies, aggressive percussive geomungo ostinato, dry punchy acoustic studio recording, seamless loopable boss fight background music.",
+        "source_ref": "AUDIO_T325_v040_v044_SFX_BGM_디렉팅팩 · MOB_T311 · MAP_T316 · Lyria raw the_jangseung_wakes.mp4",
+        "human_edits": "ffmpeg/Python 48마디(14.545s~101.818s, 87.273s) 3.0s Equal-Power 루프 크로스페이드, 2-pass EBU R128 정규화(-15.07 LUFS, -2.79 dBTP), 44.1kHz Stereo Ogg Vorbis(q3.0) 인코딩 및 자동 검수(클리핑 0건)"
+      }
+    }
+  ]
+}
