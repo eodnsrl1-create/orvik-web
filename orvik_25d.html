@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="icon_192.png">
+<title>어스름 2.0 — 쇠나루 2.5D</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#141019;color:#f2efe6;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+#cv{position:fixed;inset:0;display:block;width:100%;height:100%}
+#where{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);font-weight:800;font-size:clamp(14px,4vw,20px);text-shadow:0 2px 6px #000;pointer-events:none;white-space:nowrap}
+#fps{position:fixed;left:6px;top:max(8px,env(safe-area-inset-top));font:11px monospace;color:#9fe6a0;background:#0008;padding:1px 5px;border-radius:4px;pointer-events:none}
+#badge{position:fixed;display:none;transform:translate(-50%,-100%);font-weight:800;font-size:clamp(12px,3.4vw,15px);background:#141019d9;border:1px solid #ffaa44;color:#ffd9a0;padding:4px 10px;border-radius:8px;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);font-weight:800;font-size:clamp(14px,4.2vw,22px);text-shadow:0 2px 6px #000;opacity:0;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}#toast.on{animation:tt 1.8s ease-out}@keyframes tt{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+#joy{position:fixed;width:110px;height:110px;border-radius:50%;border:2px solid #f2efe6aa;background:#f2efe61a;pointer-events:none;display:flex;align-items:center;justify-content:center}
+#knob{width:46px;height:46px;border-radius:50%;background:#f2efe6aa}
+.b{position:fixed;border-radius:50%;border:2px solid #f2efe6cc;background:#1b1620cc;color:#f2efe6;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3.4vw,16px)}
+#b-act{right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:clamp(68px,20vw,90px);height:clamp(68px,20vw,90px);background:#e49d52dd;color:#1b1620}
+#b-time{right:max(12px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:auto;height:auto;border-radius:8px;padding:6px 12px}
+</style>
+  <script type="module" crossorigin src="./assets/orvik_25d-BFG8zcDW.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-BzJIqw72.js">
+</head>
+<body>
+<canvas id="cv"></canvas><div id="fps">FPS --</div><div id="where"></div><div id="badge"></div><div id="toast"></div>
+<div id="joy"><div id="knob"></div></div>
+<div class="b" id="b-act">E</div><div class="b" id="b-time">노을</div>
+</body>
+</html>
