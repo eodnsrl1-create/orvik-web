@@ -17,15 +17,31 @@ html,body{margin:0;height:100%;overflow:hidden;background:#141019;color:#f2efe6;
 #knob{width:46px;height:46px;border-radius:50%;background:#f2efe6aa}
 .b{position:fixed;border-radius:50%;border:2px solid #f2efe6cc;background:#1b1620cc;color:#f2efe6;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3.4vw,16px)}
 #b-act{right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:clamp(68px,20vw,90px);height:clamp(68px,20vw,90px);background:#e49d52dd;color:#1b1620}
+#nyang{position:fixed;left:6px;top:calc(max(8px,env(safe-area-inset-top)) + 20px);font-weight:800;font-size:clamp(12px,3.2vw,15px);color:#ffd86b;text-shadow:0 1px 4px #000;pointer-events:none}
+#hp,#boss{position:fixed;height:11px;background:#1b1620;border:1px solid #f2efe6aa;border-radius:6px;overflow:hidden;pointer-events:none}#hp{left:max(10px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));width:min(34vw,220px)}#hpf{height:100%;width:100%;background:#c0392b}
+#boss{left:50%;transform:translateX(-50%);top:calc(max(8px,env(safe-area-inset-top)) + 30px);width:min(52vw,420px)}#bossf{height:100%;width:100%;background:#3f8f8a}#boss.grog{border-color:#ffd86b;box-shadow:0 0 10px #ffd86b}#boss.grog #bossf{background:#ffd86b}
+#vig,#flash{position:fixed;inset:0;pointer-events:none;opacity:0}#vig{background:radial-gradient(ellipse at center,#a0141400 45%,#aa1414f0 100%)}#flash{background:#ffd86b}
+.dm{position:fixed;font-weight:900;font-size:clamp(15px,4.4vw,24px);text-shadow:0 0 4px #141019,0 2px 3px #141019;pointer-events:none;transform:translate(-50%,-50%);animation:dm .7s ease-out forwards}@keyframes dm{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:1;transform:translate(-50%,-90%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-260%) scale(1.1)}}
+#b-atk{right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:clamp(68px,20vw,90px);height:clamp(68px,20vw,90px);background:#7a2630cc}
+#b-dash{right:calc(max(16px,env(safe-area-inset-right)) + clamp(74px,22vw,98px));bottom:max(14px,env(safe-area-inset-bottom));width:clamp(54px,15vw,68px);height:clamp(54px,15vw,68px)}
+#b-guard{right:max(20px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + clamp(76px,22vw,100px));width:clamp(54px,15vw,68px);height:clamp(54px,15vw,68px)}
+body.raid #b-act{right:calc(max(16px,env(safe-area-inset-right)) + clamp(64px,19vw,86px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + clamp(70px,20vw,92px));width:clamp(54px,15vw,68px);height:clamp(54px,15vw,68px)}
+.r{display:none!important}body.raid .r{display:flex!important}body.raid .h{display:none!important}body.raid #hp,body.raid #boss{display:block!important}
+#res{position:fixed;inset:0;background:#0d0a12ee;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}#res.on{display:flex}
+#rtitle{font-size:clamp(17px,4.8vw,28px);font-weight:800}#rtotal{font-size:clamp(28px,9vw,54px);font-weight:900;color:#ffd86b}
+#cards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:min(92vw,720px);max-height:34vh;overflow:hidden}.card{padding:6px 8px;border:1px solid #f2efe655;border-radius:6px;background:#1b1620;font-size:clamp(11px,3vw,14px)}.card.gone{opacity:.35;text-decoration:line-through}
+#again{font-size:clamp(16px,4.5vw,22px);font-weight:800;padding:12px 28px;border-radius:10px;border:2px solid #f2efe6;background:#7a2630;color:#f2efe6;touch-action:manipulation}
 #b-time{right:max(12px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:auto;height:auto;border-radius:8px;padding:6px 12px}
 </style>
-  <script type="module" crossorigin src="./assets/orvik_25d-BHdQh5-9.js"></script>
+  <script type="module" crossorigin src="./assets/orvik_25d-CDTz75h4.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-BzJIqw72.js">
+  <link rel="modulepreload" crossorigin href="./assets/t345_art-6SNUicyH.js">
 </head>
 <body>
-<canvas id="cv"></canvas><div id="fps">FPS --</div><div id="where"></div><div id="badge"></div><div id="toast"></div>
+<canvas id="cv"></canvas><div id="vig"></div><div id="flash"></div><div id="fps">FPS --</div><div id="nyang"></div><div id="hp" class="r"><div id="hpf"></div></div><div id="boss" class="r"><div id="bossf"></div></div><div id="where"></div><div id="badge"></div><div id="toast"></div>
 <div id="joy"><div id="knob"></div></div>
-<div class="b" id="b-act">E</div><div class="b" id="b-time">노을</div>
+<div class="b" id="b-act">E</div><div class="b h" id="b-time">노을</div><div class="b r" id="b-atk">공격</div><div class="b r" id="b-dash">회피</div><div class="b r" id="b-guard">가드</div>
+<div id="res"><div id="rtitle"></div><div id="cards"></div><div id="rtotal"></div><button id="again">쇠나루로 귀환</button></div>
 </body>
 </html>
