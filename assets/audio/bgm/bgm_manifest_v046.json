@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "ticket": "T363-AUDIO + T367-AUDIO",
-  "game_version": "v0.45",
+  "ticket": "T363-AUDIO + T367-AUDIO + T378-AUDIO",
+  "game_version": "v0.46",
   "created_at": "2026-12-16",
   "owner_listening_gate": {
-    "status": "PASS_D128",
+    "status": "PENDING_OWNER_REVIEW_T378",
     "approved_count": 6,
-    "total_count": 6,
-    "note": "T368-DEV-B: v0.44 five + T367 귀숲 1곡. 청취 게이트는 D128에서 OWNER 100% PASS 확정(PD 전달)"
+    "total_count": 7,
+    "note": "T379-DEV-B: v0.45 six (D128 PASS) + T378 이무기 못굴 1곡(청취 게이트 대기 — OWNER 승인 0/1). 청취 승인 전에는 배포 확정 아님"
   },
   "audio_specs": {
     "format": "ogg_vorbis",
@@ -19,9 +19,9 @@
     ],
     "max_true_peak_dbtp": -1.0,
     "max_track_size_mb": 1.2,
-    "max_total_size_mb": 7.0,
-    "total_size_bytes": 6787073,
-    "total_size_mb": 6.473,
+    "max_total_size_mb": 8.5,
+    "total_size_bytes": 7833032,
+    "total_size_mb": 7.47,
     "all_automated_checks_passed": true
   },
   "playback_contract": {
@@ -371,6 +371,68 @@
         "prompt": "Korean traditional dark folk chamber music, instrumental only, no vocals, no western orchestra or synthesizer. 64 BPM, 3/4 time, E Gyemyeonjo pentatonic scale with eerie half-step tension. Chilling and mysterious T3 haunted ancient forest atmosphere shrouded in deep blue-grey mist with a snow ridge and black pond (Gwisup). Deep resonant low geomungo plucks and drone, breathy low daegeum bamboo flute, mournful chilly haegeum two-string fiddle with trembling vibrato, very restrained sparse janggu drum pulse, delicate distant bronze wind chimes and small bells, eerie Korean dokkaebi spirit presence with vast negative space, acoustic studio recording, seamless loopable game field background music.",
         "source_ref": "MAP_T323_T3_귀숲_배치명세(#263547) · AUDIO_T325_v040_v044_SFX_BGM_디렉팅팩 · Lyria raw __.mp4",
         "human_edits": "ffmpeg/Python 32마디(11.250s~101.250s, 90.000s) 3.5s Equal-Power 루프 크로스페이드, 2-pass EBU R128 정규화(-15.06 LUFS, -1.02 dBTP), 44.1kHz Stereo Ogg Vorbis(q3.5) 인코딩 및 자동 검수(클리핑 0건)"
+      }
+    },
+    {
+      "id": "afx.bgm.dg_imugi",
+      "filename": "bgm_dg2_imugi_abyss.ogg",
+      "asset_path": "assets/audio/bgm/bgm_dg2_imugi_abyss.ogg",
+      "zone_name": "기담 굴 ② 이무기 못굴 (T3 던전)",
+      "room_ids": [
+        "dg_t3_imugi_abyss",
+        "dg2_imugi_abyss",
+        "dungeon_imugi"
+      ],
+      "subzones": [
+        "zone_dg2_entry",
+        "zone_dg2_corridor_w",
+        "zone_dg2_corridor_nw",
+        "zone_dg2_corridor_n",
+        "zone_dg2_shortcut",
+        "zone_dg2_boss_pocket"
+      ],
+      "boss_override_note": "zone_dg2_boss_arena(미완 승천 이무기 교전) 진입 시 v0.44 보스 공용 트랙 afx.bgm.boss_talisman으로 1.5s Equal-Power 크로스페이드 전환, 교전 종료 시 2.0s 복귀",
+      "bpm": 75,
+      "time_signature": "4/4",
+      "scale": "F# Gyemyeonjo (dark abyssal tension)",
+      "color_temperature_ssot": "#1C2B36",
+      "loop": {
+        "enabled": true,
+        "duration_sec": 76.8,
+        "bars": 24,
+        "source_slice_sec": [
+          12.8,
+          89.6
+        ],
+        "crossfade_bake_sec": 3.5,
+        "boundary_sample_jump": 0.00441,
+        "click_pop_verified": true
+      },
+      "measurements": {
+        "size_bytes": 1045959,
+        "size_mb": 0.998,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "codec": "vorbis",
+        "vorbis_quality": "3.5",
+        "integrated_lufs": -15.03,
+        "true_peak_dbtp": -1.68,
+        "loudness_range_lu": 4.6,
+        "clip_samples": 0
+      },
+      "transition": {
+        "curve": "equal_power",
+        "crossfade_in_sec": 1.5,
+        "crossfade_out_sec": 1.5,
+        "connected_field": "map_gwisup (귀숲 북동 검은 못 석문 78.0, 14.0 <-> 이무기 못굴 입구 10.0, 39.5)"
+      },
+      "listening_gate_status": "OWNER 청취 대기",
+      "ai_provenance": {
+        "tool": "Google Lyria",
+        "version": "Lyria 3.5 (Gemini built-in music_gen)",
+        "prompt": "Korean traditional dark folk chamber music, instrumental only, no vocals, no western orchestra, no brass, no modern synthesizer. 72 BPM, 4/4 time, F-sharp Gyemyeonjo pentatonic scale with dark abyssal tension. Underground flooded limestone cavern atmosphere with deep teal-ink shadows and echoing water droplets (Imugi Abyss dungeon). Sparse resonant 12-string gayageum plucks evoking echoing water drops, hollow breathy low daegeum bamboo flute, chilling tense haegeum two-string fiddle with subtle vibrato, deep restrained sparse janggu hourglass drum pulse, vast cavernous negative space, intimate acoustic studio recording, seamless loopable game dungeon background music, no abrupt ending.",
+        "source_ref": "MAP_T373_이무기못굴_맵명세(#1C2B36) · AUDIO_T325_v040_v044_SFX_BGM_디렉팅팩 · Lyria raw sunken_limestone_path.mp4",
+        "human_edits": "ffmpeg/Python 24마디(12.800s~89.600s, 76.800s) 3.5s Equal-Power 루프 크로스페이드, 2-pass EBU R128 정규화(-15.03 LUFS, -1.68 dBTP), 44.1kHz Stereo Ogg Vorbis(q3.5) 인코딩 및 자동 검수(클리핑 0건, 경계 점프 0.00441)"
       }
     }
   ]
