@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="icon_192.png">
+<title>어스름 — 3분 탈출 (proto)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#141019;color:#f2efe6;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+#cv{position:fixed;inset:0;display:block}
+#hud{position:fixed;left:0;right:0;top:0;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));display:flex;gap:10px;align-items:center;justify-content:space-between;pointer-events:none;font-size:clamp(12px,3.2vw,16px)}
+#hp{flex:1 1 0;max-width:38%;height:12px;background:#1b1620;border:1px solid #f2efe6aa;border-radius:6px;overflow:hidden}#hpf{height:100%;width:100%;background:#c0392b}
+#time{font-weight:800;font-size:clamp(18px,5vw,28px);letter-spacing:1px}#time.dusk{color:#e49d52}#time.night{color:#ff5a4d;animation:bl .5s infinite alternate}@keyframes bl{to{opacity:.5}}
+#ph,#bag{min-width:0;white-space:nowrap}
+#toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);font-weight:800;font-size:clamp(18px,5vw,30px);text-shadow:0 2px 6px #000;opacity:0;pointer-events:none;white-space:nowrap}#toast.on{animation:tt 1.8s ease-out}@keyframes tt{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+#hint{position:fixed;left:50%;bottom:30%;transform:translateX(-50%);font-size:clamp(12px,3.4vw,15px);background:#000a;padding:4px 10px;border-radius:6px;display:none;pointer-events:none;white-space:nowrap}
+#joy{position:fixed;width:110px;height:110px;border-radius:50%;border:2px solid #f2efe6aa;background:#f2efe61a;pointer-events:none;display:flex;align-items:center;justify-content:center}
+#knob{width:46px;height:46px;border-radius:50%;background:#f2efe6aa}
+.b{position:fixed;border-radius:50%;border:2px solid #f2efe6cc;background:#1b1620cc;color:#f2efe6;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3.4vw,16px)}
+#b-atk{right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:clamp(72px,22vw,96px);height:clamp(72px,22vw,96px);background:#7a2630cc}
+#b-dash{right:calc(max(16px,env(safe-area-inset-right)) + clamp(78px,24vw,104px));bottom:max(14px,env(safe-area-inset-bottom));width:clamp(56px,16vw,70px);height:clamp(56px,16vw,70px)}
+#b-guard{right:max(20px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + clamp(80px,24vw,106px));width:clamp(56px,16vw,70px);height:clamp(56px,16vw,70px)}
+#b-exit{display:none;right:calc(max(16px,env(safe-area-inset-right)) + clamp(60px,18vw,80px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + clamp(96px,28vw,126px));width:clamp(60px,18vw,78px);height:clamp(60px,18vw,78px);background:#e49d52dd;color:#1b1620}
+#res{position:fixed;inset:0;background:#0d0a12ee;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;overflow:hidden}#res.on{display:flex}#res.jack{animation:jk .5s}@keyframes jk{0%,100%{background:#0d0a12ee}30%{background:#6b3bbdcc}}
+#rtitle{font-size:clamp(18px,5vw,30px);font-weight:800}#rtotal{font-size:clamp(28px,9vw,56px);font-weight:900;color:#ffd86b}#rbest{opacity:.8}
+#cards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:min(92vw,720px);max-height:34vh;overflow:hidden}
+.card{padding:6px 8px;border:1px solid #f2efe655;border-radius:6px;background:#1b1620;font-size:clamp(11px,3vw,14px);min-width:64px}.card.flip{animation:fl .4s}.card.g1{border-color:#e8c25a}.card.g2{border-color:#b57cff;box-shadow:0 0 12px #b57cff}
+@keyframes fl{0%{transform:rotateY(90deg) scale(.6)}70%{transform:rotateY(0) scale(1.25)}100%{transform:scale(1)}}
+.card.gone{animation:gn 1.6s forwards}@keyframes gn{to{opacity:0;transform:translateY(20px) scale(.6);filter:blur(4px)}}
+#again{font-size:clamp(16px,4.5vw,22px);font-weight:800;padding:12px 28px;border-radius:10px;border:2px solid #f2efe6;background:#7a2630;color:#f2efe6;touch-action:manipulation}
+</style>
+  <script type="module" crossorigin src="./assets/proto_dusk-DbkukNKm.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud"><div id="hp"><div id="hpf"></div></div><div id="ph"></div><div id="time">3:00</div><div id="bag"></div></div>
+<div id="toast"></div><div id="hint">E 길게 — 귀환 석문</div>
+<div id="joy"><div id="knob"></div></div>
+<div class="b" id="b-atk">공격</div><div class="b" id="b-dash">회피</div><div class="b" id="b-guard">가드</div><div class="b" id="b-exit">탈출</div>
+<div id="res"><div id="rtitle"></div><div id="cards"></div><div id="rtotal"></div><div id="rbest"></div><button id="again">다시 출정</button></div>
+</body>
+</html>
