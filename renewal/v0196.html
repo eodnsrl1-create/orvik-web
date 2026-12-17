@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0c2226"><title>어스름 · 억새벌 · 쇠나루의 검객</title><link rel="icon" href="../icon_192.png">  <script type="module" crossorigin src="./assets/index-CTi2gyYH.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-JdU_oG14.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-e1Mnp0J3.css">
+</head>
+<body><canvas></canvas><div id="shade"></div>
+<div id="hud">
+<header><button id="map"><span class="crest">夜</span><span><b id="zone">쇠나루</b><small id="pop">모의 인파 40인</small></span>⌄</button>
+<div class="tools"><button id="day">자동</button><button id="perf">측정</button><button id="settings" aria-label="설정"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h6m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg></button></div></header>
+<button id="workshop"><svg viewBox="0 0 24 24"><path d="M2 6h20l-4 6h-3l-1 4 5 3H5l5-3-1-4H6z"/></svg>공방 · 주문</button><button id="party">원정대</button><button id="camp">야영지 0/3</button><button id="quest"></button><button id="fair">등불장 의뢰</button><div id="boss" hidden><b>물막이 장승</b><div><i></i></div><small></small></div>
+<div id="toast" hidden></div>
+<div id="lens"><button id="study"><svg viewBox="0 0 24 24"><path d="M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3zM12 6v15M6 8h3M6 12h2M15 9h3"/></svg>화첩</button><button id="rotate"><svg viewBox="0 0 24 24"><path d="M9 6C-1 7-1 17 11 17h3l-3-3m3 3-3 3m4-14c8 1 9 8 3 10"/><path d="M12 3v8"/></svg>회전</button><button id="zoom"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>줌</button></div><div id="joystick"><span></span></div>
+<div id="actions"><button id="bag">가방</button><button id="act">이동</button></div>
+<button id="back" hidden>쇠나루 귀환</button><div id="hp" hidden></div></div>
+<section id="folio" hidden>
+<div><b>쇠나루  ·  인물 화첩</b><button id="done">돌아가기</button></div>
+<aside id="fitting"><small id="wearLabel" aria-live="polite"></small><nav id="gearChoices" aria-label="시착 장비"></nav><button id="rarity">품질</button></aside>
+<nav id="frames" aria-label="동작 확인"><button id="freeze">멈춤</button><button id="nextPose" aria-label="다음 프레임">한 컷 ›</button></nav>
+<footer><button id="model">선비</button><button id="side">앞 · 우</button><button id="pose">대기</button><button id="light">노을</button></footer></section>
+<div id="overlay" hidden><article role="dialog" aria-modal="true" aria-labelledby="menuTitle"><button id="close" aria-label="닫기">×</button><h2 id="menuTitle" tabindex="-1"></h2><div id="body"></div></article></div>
+<div id="load"><div>어스름</div><p>쇠나루에서 장승굴까지　<span id="release"></span></p><small id="progress">등불을 밝히는 중…</small></div>
+<script>window.addEventListener('error',function(e){if(!document.getElementById('load').hidden)document.getElementById('progress').innerText='실행 오류 · Chrome 또는 Safari에서 새로고침해 주세요. '+(e.message||'')})</script>
+</body></html>
