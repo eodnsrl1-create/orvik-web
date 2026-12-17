@@ -1,0 +1,34 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>쇠나루 · 변화 기록</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#224443,#0a191e 68%);color:#faead0;min-height:100dvh;font:15px/1.6 system-ui,sans-serif}
+main{max-width:950px;margin:auto;padding:24px 16px 40px}header,nav,footer,aside{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{font:600 24px serif;margin:3px 0}small{color:#efc586;letter-spacing:.13em}a,button{font:inherit;text-decoration:none;color:inherit;border:1px solid #c5a4736b;border-radius:8px;padding:10px 12px;background:#0b1e24;cursor:pointer}
+nav{margin:22px 0 12px}nav button{flex:1;padding:10px 0}button[aria-pressed=true],a{background:#e9c181;color:#142625;font-weight:bold}
+figure{position:relative;margin:0;border:1px solid #bd955b;border-radius:10px;overflow:hidden;--pos:50%;isolation:isolate}
+img{width:100%;display:block;user-select:none;pointer-events:none}#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+i{position:absolute;inset:0 auto 0 var(--pos);width:2px;background:#ffe7ae;box-shadow:0 0 6px black}i:before{content:'↔';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);background:#ffe7ae;border-radius:50%;display:grid;place-items:center;width:32px;height:32px;font:22px system-ui;color:#352515}
+input{opacity:0;cursor:ew-resize;position:absolute;inset:0;width:100%;height:100%;margin:0;touch-action:pan-y}figure:focus-within{outline:1px solid #d8b275}
+aside{margin:14px 0}aside button{font-size:13px}footer{color:#97b4af;font-size:12px;justify-content:flex-start}p{word-break:keep-all}
+@media(max-width:520px){main{padding-top:15px}h1{font-size:21px}nav{margin-top:16px}aside span{font-size:12px}a{font-size:14px}nav button{font-size:14px}}
+</style>
+<main><header><div><small>어스름　/　쇠나루</small><h1>리뉴얼 v0.1</h1></div><a href="./index.html?v=01">v0.1 플레이 ↗</a></header>
+<nav></nav><figure><img id="new" alt="쇠나루 v0.1"><img id="old" alt="쇠나루 P6"><i></i><input type="range" aria-label="이전 화면의 비율" min="0" max="100" value="50"></figure>
+<aside><button>P6 전체</button><span>경계선을 좌우로 밀어 보세요</span><button>v0.1 전체</button></aside>
+<p></p><footer>모바일 크기의 Chrome 플레이 화면입니다. 인물 위치와 시점은 조금씩 다릅니다.</footer></main>
+<script>
+const $=s=>document.querySelector(s),range=$('input')
+function slide(x){range.value=x;$('figure').style.setProperty('--pos',x+'%')}
+range.oninput=()=>slide(range.value)
+$('aside button').onclick=()=>slide(100);$('aside button:last-child').onclick=()=>slide(0)
+for(const [id,name,caption] of [
+ ['land','부두','나룻배 옆 잔물결과 나무 잔교의 질감, 화면 위쪽의 조작 버튼을 비교해 보세요.'],
+ ['market','난전','지붕 뒤로 걸어가는 행인이 자연스럽게 가려지도록 했습니다.'],
+ ['smith','야장간','인물 윤곽과 항아리, 보급 상자의 마감을 다듬었습니다.'],
+ ['gate','북문','점등 뒤 하늘에 떠오르는 등불의 갓과 매듭, 주변의 빛 번짐을 비교해 보세요.']
+]){
+ const b=document.createElement('button');b.textContent=name;$('nav').append(b)
+ b.onclick=()=>{for(const other of document.querySelectorAll('nav button'))other.setAttribute('aria-pressed',other===b)
+ $('#old').src='views/6-'+id+'.jpg';$('#new').src='views/01-'+id+'.jpg';$('p').textContent=caption;slide(50)}
+}
+$('nav button').click()
+</script></html>
